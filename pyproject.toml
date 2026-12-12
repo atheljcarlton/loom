@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "loom-compiler"
+version = "0.1.0"
+description = "Differentiable tensor compiler with automatic kernel fusion, liveness memory planning, and live NVRTC CUDA codegen."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Athel" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "matplotlib>=3.8",
+    "torch>=2.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/atheljcarlton/loom"
+Repository = "https://github.com/atheljcarlton/loom"
+Issues = "https://github.com/atheljcarlton/loom/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["loom"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
